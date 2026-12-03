@@ -39,6 +39,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Configure sync output directory
+        run: echo "OUT_DIR=${RUNNER_TEMP}/mysql-grammar-sync" >> "${GITHUB_ENV}"
+
       - name: Three-way merge with upstream
         id: merge
         run: python3 ${SYNC_SCRIPT} merge
@@ -79,8 +82,8 @@ jobs:
           set -euo pipefail
           # Unique per run, so a new pull request is always opened and the earlier ones are closed as superseded
           branch="automation/mysql-grammar-sync-$(date -u +%F)-${GITHUB_RUN_ID}"
-          report="target/mysql-grammar-sync/report.md"
-          body="target/mysql-grammar-sync/pr-body.md"
+          report="${OUT_DIR}/report.md"
+          body="${OUT_DIR}/pr-body.md"
 
           if [[ "${MERGE_STATUS}" == "merged" && "${TESTS_OUTCOME}" == "success" ]]; then
             python3 ${SYNC_SCRIPT} bump
