@@ -351,6 +351,14 @@ public abstract class MySqlLexerBase extends Lexer {
         this._type = determineFunction(MySqlLexer.GROUP_CONCAT_SYMBOL);
     }
 
+    public void doJsonArrayagg() {
+        this._type = determineFunction(MySqlLexer.JSON_ARRAYAGG_SYMBOL);
+    }
+
+    public void doJsonObjectagg() {
+        this._type = determineFunction(MySqlLexer.JSON_OBJECTAGG_SYMBOL);
+    }
+
     public void doMax() {
         this._type = determineFunction(MySqlLexer.MAX_SYMBOL);
     }
